@@ -1,0 +1,88 @@
+version: "1.0"
+projectName: Tracker
+
+choices:
+  status:
+    - Open
+    - Closed
+  user_permission:
+    - Admin
+    - Member
+  project_status:
+    - Active
+    - Archived
+
+resources:
+  projects:
+    type: resource
+    columns:
+      - name:*
+      - status:select:*
+      - some_attachment_file_id
+      - prefix:*:+
+    fieldChoices:
+      status: project_status
+  item_types:
+    type: resource
+    columns:
+      - name:*
+      - project_id
+  priorities:
+    type: resource
+    columns:
+      - name:*
+      - project_id
+  resolutions:
+    type: resource
+    columns:
+      - name:*
+      - project_id
+  milestones:
+    type: resource
+    columns:
+      - name:*
+      - description:rich
+      - due_date
+      - status:select:*
+      - project_id
+    fieldChoices:
+      status: status
+  project_users:
+    type: resource
+    columns:
+      - user_id:*
+      - project_id:*
+      - user_permission:select:*
+    fieldChoices:
+      user_permission: user_permission
+  items:
+    type: master-detail
+    columns:
+      - title:*
+      - status:select:*
+      - description:rich
+      - resolution_id
+      - reported_by_user_id
+      - assigned_to_user_id
+      - milestone_id
+      - item_type_id:*
+      - priority_id
+      - attachments
+      - item_reference_no:auto_assign
+      - created_date
+      - updated_date
+      - created_by_user_id
+      - updated_by_user_id
+      - project_id
+    fieldChoices:
+      status: status
+    details:
+      - name: item_comments
+        menu: true
+        columns:
+          - description:rich
+          - created_date
+          - user_id
+          - project_id
+
+
